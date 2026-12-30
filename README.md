@@ -11,8 +11,8 @@
 
 | | Link |
 |---|---|
-| GitHub repository | _add after pushing_ |
-| Live Vercel URL | _add after deploying_ |
+| GitHub repository |https://github.com/saad7420/cui-study-room-booking |
+| Live Vercel URL | https://cui-study-room-booking-s62g.vercel.app/ |
 | Live health check | _`<vercel-url>/api/health`_ |
 
 ## Repository layout
