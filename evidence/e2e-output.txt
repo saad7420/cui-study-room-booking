@@ -1,0 +1,9 @@
+[WebServer] ◇ injected env (0) from .env
+[WebServer] [db] MONGO_URI not set -> using IN-MEMORY store (data is lost on restart)
+[WebServer] [cache] REDIS_URL not set -> using IN-PROCESS cache
+
+Running 1 test using 1 worker
+
+  ok 1 e2e\booking.spec.ts:3:1 › student1 logs in, creates a booking and sees it in the list (4.3s)
+
+  1 passed (59.3s)

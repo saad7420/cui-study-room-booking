@@ -1,0 +1,36 @@
+
+> cui-campus-booking-api@1.0.0 test
+> node --test test/e2e.test.js
+
+TAP version 13
+# ◇ injected env (0) from .env
+# [cache] REDIS_URL not set -> using IN-PROCESS cache
+# Subtest: auth: no token -> 401, bad token -> 401
+ok 1 - auth: no token -> 401, bad token -> 401
+# Subtest: rule 1: staff full CRUD on rooms, students read-only
+ok 2 - rule 1: staff full CRUD on rooms, students read-only
+# Subtest: rule 6: room reads are cached and invalidated on write
+ok 3 - rule 6: room reads are cached and invalidated on write
+# Subtest: rules 2,3,4,5: booking lifecycle, ownership, overlap 409, transitions
+ok 4 - rules 2,3,4,5: booking lifecycle, ownership, overlap 409, transitions
+# Subtest: rule 5: concurrent requests for the same slot -> exactly one wins
+ok 5 - rule 5: concurrent requests for the same slot -> exactly one wins
+# Subtest: rule 7: live events - slot:taken for everyone, booking events only to owner + staff
+ok 6 - rule 7: live events - slot:taken for everyone, booking events only to owner + staff
+# Subtest: admin: manage user roles; others cannot
+ok 7 - admin: manage user roles; others cannot
+# Subtest: final: username login returns accessToken + role
+ok 8 - final: username login returns accessToken + role
+# Subtest: final: public paginated /resources and 404 detail
+ok 9 - final: public paginated /resources and 404 detail
+# Subtest: final: /bookings/mine is student-only; PATCH status is staff-only
+ok 10 - final: /bookings/mine is student-only; PATCH status is staff-only
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4127.9716

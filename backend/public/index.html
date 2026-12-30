@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CUI Study Room Booking</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- AUTH -->
+  <section id="auth" class="auth hidden">
+    <div class="auth-card">
+      <h1>CUI Study Rooms</h1>
+      <p class="muted">Campus Resource Booking Service</p>
+      <div class="seg" id="authTabs">
+        <button data-tab="login" class="on">Sign in</button>
+        <button data-tab="register">Register (student)</button>
+      </div>
+      <form id="loginForm">
+        <label>Email<input name="email" type="email" required autocomplete="username"></label>
+        <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+        <button class="btn primary" type="submit">Sign in</button>
+        <div class="demo">
+          <span class="muted">Demo accounts:</span>
+          <button type="button" data-demo="student@cui.edu.pk|student123">student</button>
+          <button type="button" data-demo="staff@cui.edu.pk|staff123">staff</button>
+          <button type="button" data-demo="admin@cui.edu.pk|admin123">admin</button>
+        </div>
+      </form>
+      <form id="registerForm" class="hidden">
+        <label>Full name<input name="name" required></label>
+        <label>Registration no. (optional)<input name="registrationNo" placeholder="SP23-BAI-036"></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Password (min 6)<input name="password" type="password" minlength="6" required></label>
+        <button class="btn primary" type="submit">Create student account</button>
+      </form>
+      <p id="authError" class="error"></p>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <div id="app" class="hidden">
+    <header class="top">
+      <div class="brand">CUI Study Rooms</div>
+      <nav id="nav"></nav>
+      <div class="who">
+        <span id="conn" class="dot off" title="Live connection (Socket.IO)"></span>
+        <span id="whoami"></span>
+        <button class="btn small" id="logout">Log out</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="view"></div>
+      <aside class="log">
+        <h3>Live events <small class="muted">(Socket.IO)</small></h3>
+        <ul id="eventLog"></ul>
+      </aside>
+    </main>
+  </div>
+
+  <!-- BOOK MODAL -->
+  <dialog id="bookDlg">
+    <form method="dialog" id="bookForm">
+      <h2 id="bookTitle"></h2>
+      <div class="slots">
+        <h4>Taken slots (next 7 days) <small class="muted">live</small></h4>
+        <ul id="slotList"></ul>
+      </div>
+      <label>Start<input type="datetime-local" name="start" required></label>
+      <label>End<input type="datetime-local" name="end" required></label>
+      <label>Purpose (optional)<input name="purpose" maxlength="200"></label>
+      <p id="bookError" class="error"></p>
+      <div class="row">
+        <button type="button" class="btn" id="bookCancel">Close</button>
+        <button type="submit" class="btn primary">Request booking</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ROOM FORM MODAL -->
+  <dialog id="roomDlg">
+    <form id="roomForm">
+      <h2 id="roomDlgTitle">Study room</h2>
+      <input type="hidden" name="id">
+      <label>Name<input name="name" required></label>
+      <div class="two">
+        <label>Building<input name="building"></label>
+        <label>Floor<input name="floor" type="number"></label>
+      </div>
+      <label>Capacity<input name="capacity" type="number" min="1" required></label>
+      <label>Amenities (comma separated)<input name="amenities"></label>
+      <label>Description<input name="description"></label>
+      <label class="check"><input type="checkbox" name="isActive" checked> Open for booking</label>
+      <p id="roomError" class="error"></p>
+      <div class="row">
+        <button type="button" class="btn" id="roomCancel">Close</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "cui-campus-booking-api",
+  "version": "1.0.0",
+  "description": "CSC337 Lab Final - Express API for the Campus Resource Booking Service (Variant 2: Study room / Booking)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/e2e.test.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@socket.io/redis-adapter": "^8.3.0",
+    "bcryptjs": "^3.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.0",
+    "express": "^5.0.0",
+    "ioredis": "^5.0.0",
+    "jsonwebtoken": "^9.0.0",
+    "mongoose": "^8.0.0",
+    "socket.io": "^4.8.0"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.0"
+  }
+}

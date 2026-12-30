@@ -1,0 +1,36 @@
+CSC337 Lab Final - Q4 structured logging with correlation ID
+Student: M. Saad Mehmood (SP23-BAI-036)
+Captured: 2026-12-30T16:14:29Z from 'npm run start' (Next.js production server, pino JSON logs on stdout)
+
+================================================================
+Request 1
+$ curl -i -H "x-correlation-id: exam-SP23-BAI-036" http://localhost:3000/api/health
+----------------------------------------------------------------
+HTTP/1.1 200 OK
+x-correlation-id: exam-SP23-BAI-036
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 30 Dec 2026 16:14:27 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"ok","uptime":6.0589152,"timestamp":"2026-12-30T16:14:27.927Z","dependencies":{"api":"up"}}
+
+Server log lines for this request (all share correlationId exam-SP23-BAI-036):
+{"level":30,"time":"2026-12-30T16:14:27.873Z","service":"campus-booking-web","correlationId":"exam-SP23-BAI-036","method":"GET","path":"/api/health","msg":"health check started"}
+{"level":30,"time":"2026-12-30T16:14:27.927Z","service":"campus-booking-web","correlationId":"exam-SP23-BAI-036","dependency":"api","state":"up","latencyMs":54,"msg":"dependency checked"}
+{"level":30,"time":"2026-12-30T16:14:27.927Z","service":"campus-booking-web","correlationId":"exam-SP23-BAI-036","statusCode":200,"msg":"health check finished"}
+
+================================================================
+Request 2 (a route handler that calls the Express API)
+$ curl -i -H "x-correlation-id: exam-SP23-BAI-036-resources" "http://localhost:3000/api/resources?page=1&limit=2"
+----------------------------------------------------------------
+HTTP/1.1 200 OK
+x-correlation-id: exam-SP23-BAI-036-resources
+...
+
+Server log lines for this request:
+{"level":30,"time":"2026-12-30T16:14:28.061Z","service":"campus-booking-web","correlationId":"exam-SP23-BAI-036-resources","method":"GET","upstream":"/resources?page=1&limit=2","msg":"calling API"}
+{"level":30,"time":"2026-12-30T16:14:28.072Z","service":"campus-booking-web","correlationId":"exam-SP23-BAI-036-resources","upstream":"/resources?page=1&limit=2","status":200,"ms":11,"msg":"API responded"}

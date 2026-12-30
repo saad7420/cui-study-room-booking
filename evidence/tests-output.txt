@@ -1,0 +1,19 @@
+
+> cui-campus-booking-frontend@1.0.0 test
+> jest --verbose
+
+PASS src/components/resource-card.test.tsx
+  ResourceCard
+    √ shows its availability and capacity (255 ms)
+    √ shows "Unavailable" when the room is closed (16 ms)
+
+PASS src/components/booking-form.test.tsx
+  BookingForm
+    √ shows validation messages for empty input and does not submit (403 ms)
+    √ shows the API 409 message next to the form (34 ms)
+
+Test Suites: 2 passed, 2 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        6.426 s, estimated 8 s
+Ran all test suites.
